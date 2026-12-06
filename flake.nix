@@ -37,7 +37,10 @@
         in
         {
           default = pkgs.mkShell {
-            packages = [ rust ];
+            packages = [
+              rust
+              pkgs.curl
+            ];
           };
         }
       );
