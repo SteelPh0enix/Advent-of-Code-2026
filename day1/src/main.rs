@@ -1,36 +1,6 @@
-use std::fs::File;
-use std::io::Read;
-use std::path::{Path, PathBuf};
-
 const MAX_VALUE: usize = 1000;
 
 type InputData = Vec<u32>;
-
-fn load_input_file(path: &Path) -> InputData {
-    let mut content = String::new();
-    match File::open(path) {
-        Err(why) => panic!("missing input {}: {}", path.display(), why),
-        Ok(file) => file,
-    }
-    .read_to_string(&mut content)
-    .unwrap_or_else(|why| panic!("could not read the input {}: {}", path.display(), why));
-
-    content
-        .split_ascii_whitespace()
-        .map(|line| line.parse().unwrap())
-        .collect()
-}
-
-fn handle_args() -> InputData {
-    let mut args = std::env::args();
-    let exec = args.next().unwrap();
-    let input_path: PathBuf = args
-        .next()
-        .unwrap_or_else(|| panic!("usage: {} path-to-input-file", exec))
-        .into();
-
-    load_input_file(&input_path)
-}
 
 #[derive(Clone, Copy, Default)]
 struct Counter {
@@ -111,7 +81,10 @@ impl UpdateQueue<Queue, Counter> for Queue {
 }
 
 fn main() {
-    let input = handle_args();
+    let input: Vec<u32> = aoc_input::from_args()
+        .lines()
+        .map(|v| v.parse().unwrap())
+        .collect();
     let mut occurences: [u32; MAX_VALUE] = [0; MAX_VALUE];
 
     for i in input {
